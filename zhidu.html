@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>制度流程备案库 · 武汉宝信通信事业部</title>
+<style>
+/* SECTION: base */
+:root{
+  --navy:#122a43; --navy-2:#1d3a5f; --ink:#1d2b3a; --orange:#e8622c;
+  --paper:#f6f7f9; --card:#ffffff; --line:#e3e8ee; --muted:#5c6b7a;
+  --key-bg:#fdf1ea; --note-bg:#f0f3f7; --ok:#1e7d4f;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:15px; line-height:1.75;
+}
+button{font-family:inherit;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+/* SECTION: topbar */
+.topbar{background:var(--navy);color:#fff;border-bottom:4px solid var(--orange);}
+.topbar .wrap{padding-top:26px;padding-bottom:22px;}
+.brand-tag{font-size:12px;letter-spacing:.35em;color:#9fb3c8;margin:0 0 6px;}
+.topbar h1{margin:0;font-size:clamp(22px,4vw,30px);font-weight:700;letter-spacing:.04em;}
+.topbar .sub{margin:8px 0 0;font-size:13px;color:#c3d0de;}
+/* SECTION: toolbar */
+.toolbar{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;}
+.toolbar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;}
+.searchbox{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--paper);}
+.searchbox svg{flex:0 0 auto;}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;padding:10px 0;color:var(--ink);}
+.toolbar .hint{font-size:12px;color:var(--muted);white-space:nowrap;}
+/* SECTION: library */
+main .wrap{padding-top:24px;padding-bottom:48px;}
+.notice{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:14px 18px;margin-bottom:18px;}
+.notice h2{margin:0 0 6px;font-size:15px;}
+.notice p{margin:4px 0;font-size:13.5px;color:var(--muted);}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 18px;min-width:120px;}
+.stat .num{font-size:22px;font-weight:700;color:var(--navy);}
+.stat .lab{font-size:12px;color:var(--muted);}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;cursor:pointer;text-align:left;transition:border-color .15s, box-shadow .15s;display:flex;flex-direction:column;gap:10px;min-width:0;}
+.card:hover,.card:focus-visible{border-color:var(--orange);box-shadow:0 4px 14px rgba(18,42,67,.08);outline:none;}
+.card .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:20px;letter-spacing:.05em;}
+.badge.id{background:var(--note-bg);color:var(--navy);font-weight:600;}
+.badge.on{background:#e6f4ec;color:var(--ok);font-weight:600;}
+.card h3{margin:0;font-size:16.5px;line-height:1.5;color:var(--navy);}
+.card .meta{font-size:12.5px;color:var(--muted);}
+.card .go{font-size:13px;color:var(--orange);font-weight:600;margin-top:auto;}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:34px;text-align:center;color:var(--muted);}
+/* SECTION: search-results */
+.results-head{font-size:13px;color:var(--muted);margin:0 0 10px;}
+.result{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:10px;cursor:pointer;min-width:0;}
+.result:hover,.result:focus-visible{border-color:var(--orange);outline:none;}
+.result .r-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.result .r-snip{font-size:13.5px;color:var(--ink);word-break:break-all;}
+mark{background:#ffd9c4;color:inherit;border-radius:3px;padding:0 2px;}
+/* SECTION: detail */
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--navy);border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer;min-height:44px;}
+.btn:hover{border-color:var(--orange);color:var(--orange);}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);}
+.btn.primary:hover{background:var(--navy-2);color:#fff;}
+.doc-head{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:10px;padding:22px 24px;margin-bottom:18px;}
+.doc-head h2{margin:0 0 12px;font-size:clamp(19px,3vw,24px);color:var(--navy);line-height:1.5;}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 22px;margin:0 0 12px;}
+.meta-grid .m{font-size:13px;min-width:0;}
+.meta-grid .k{color:var(--muted);margin-right:6px;}
+.meta-grid .v{font-weight:600;color:var(--ink);}
+.doc-summary{font-size:13.5px;color:var(--muted);margin:0 0 10px;}
+.exec{background:var(--key-bg);border-left:4px solid var(--orange);border-radius:6px;padding:10px 14px;font-size:13.5px;margin:0;}
+.exec b{color:var(--orange);}
+.detail-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start;}
+/* SECTION: toc */
+.toc{position:sticky;top:70px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:calc(100vh - 100px);overflow:auto;}
+.toc h3{margin:0 0 8px;font-size:13px;color:var(--muted);letter-spacing:.15em;}
+.toc-link{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px;font-size:13px;color:var(--ink);border-radius:6px;cursor:pointer;line-height:1.5;border-left:3px solid transparent;}
+.toc-link:hover{background:var(--note-bg);}
+.toc-link.active{background:var(--key-bg);color:var(--orange);border-left-color:var(--orange);font-weight:600;}
+/* SECTION: article */
+.article{min-width:0;}
+.chapter{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:16px;scroll-margin-top:80px;}
+.ch-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:14px;}
+.ch-num{font-size:24px;font-weight:800;color:var(--orange);font-variant-numeric:tabular-nums;flex:0 0 auto;}
+.chapter h2{margin:0;font-size:17.5px;color:var(--navy);line-height:1.5;}
+.chapter p{margin:8px 0;}
+.chapter ul,.chapter ol{margin:8px 0;padding-left:22px;}
+.chapter li{margin:5px 0;}
+.callout{border-radius:6px;padding:10px 14px;margin:12px 0;font-size:14px;}
+.callout.key{background:var(--key-bg);border-left:4px solid var(--orange);}
+.callout.key .tag{display:inline-block;background:var(--orange);color:#fff;font-size:11px;border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:1px;}
+.callout.note{background:var(--note-bg);border-left:4px solid #9fb3c8;color:var(--muted);font-size:13.5px;}
+.formula{background:#f2f6fb;border:1px solid #d8e2ee;border-radius:8px;padding:12px 16px;margin:12px 0;}
+.formula .f-label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;letter-spacing:.08em;}
+.formula .f-text{font-size:14.5px;font-weight:600;color:var(--navy);word-break:break-all;}
+.field{margin:12px 0;padding-left:14px;border-left:3px solid var(--line);}
+.field .f-name{font-weight:700;color:var(--navy);}
+.field p{margin:4px 0 0;font-size:14px;}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px;}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:480px;}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px 12px;font-weight:600;white-space:nowrap;}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#fafbfc;}
+.pending{display:inline-block;font-size:11px;background:#fff3e0;color:#b26a00;border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:1px;}
+/* SECTION: footer */
+footer{border-top:1px solid var(--line);background:var(--card);}
+footer .wrap{padding-top:18px;padding-bottom:26px;font-size:12.5px;color:var(--muted);}
+footer p{margin:4px 0;}
+/* SECTION: responsive */
+@media (max-width:820px){
+  .detail-grid{grid-template-columns:1fr;}
+  .toc{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:10px;}
+  .toc h3{display:none;}
+  .toc-link{flex:0 0 auto;width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;}
+  .toc-link.active{border-left:0;border-bottom-color:var(--orange);}
+  .chapter{padding:16px;}
+  .doc-head{padding:16px;}
+}
+/* SECTION: print */
+@media print{
+  .topbar,.toolbar,.toc,.detail-actions,footer,.notice,.stats{display:none !important;}
+  body{background:#fff;font-size:12px;}
+  main .wrap{padding:0;max-width:none;}
+  .detail-grid{display:block;}
+  .chapter,.doc-head{border:0;border-radius:0;padding:8px 0;margin-bottom:8px;break-inside:avoid-page;}
+  .card{break-inside:avoid-page;}
+}
+</style>
+</head>
+<body>
+<!-- SECTION: topbar -->
+<header class="topbar">
+  <div class="wrap">
+    <p class="brand-tag">武汉宝信通信事业部</p>
+    <h1>制度流程备案库</h1>
+    <p class="sub">公司制度与流程统一备案 · 按备案内容执行 · 持续增补</p>
+  </div>
+</header>
+<!-- SECTION: toolbar -->
+<div class="toolbar">
+  <div class="wrap">
+    <div class="searchbox">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c6b7a" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索制度标题或条款内容，如：C5、质保款、审计结算、PA" aria-label="全库搜索">
+    </div>
+    <span class="hint" id="searchHint"></span>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <!-- SECTION: library-view -->
+    <section id="viewLibrary">
+      <div class="notice">
+        <h2>备案说明</h2>
+        <p>本库备案公司制度与流程，作为执行依据；凡已备案制度，公司按备案内容执行。</p>
+        <p>新制度、新流程经备案后持续增补至本库；备案编号按年度顺序递增。讲座中注明"后续发放"的参考文档，收到后补充备案。</p>
+      </div>
+      <div class="stats" id="statsBar"></div>
+      <div class="cards" id="cardsBox"></div>
+      <div id="resultsBox" hidden></div>
+    </section>
+    <!-- SECTION: detail-view -->
+    <section id="viewDetail" hidden>
+      <div class="detail-actions">
+        <button class="btn" id="backBtn" type="button">← 返回备案库</button>
+        <button class="btn primary" id="printBtn" type="button">打印 / 存档本制度</button>
+      </div>
+      <div class="doc-head" id="docHead"></div>
+      <div class="detail-grid">
+        <aside class="toc" id="tocBox" aria-label="章节目录"></aside>
+        <div class="article" id="articleBox"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<!-- SECTION: footer -->
+<footer>
+  <div class="wrap">
+    <p>武汉宝信通信事业部 · 制度流程备案库</p>
+    <p>本库内容由事业部统一备案维护；新增制度经备案后在本页发布，历史版本留档可查。</p>
+  </div>
+</footer>
+<script>
+/* SECTION: systems-data */
+/* 新增制度备案方法：向 SYSTEMS_DATA 数组追加一个制度对象（编号按 BXTX-ZD-年度-序号 递增），
+   页面列表、搜索、目录均自动渲染，无需改动其他代码。 */
+var SYSTEMS_DATA = [
+{
+  id: "BXTX-ZD-2026-001",
+  title: "项目创建、分级、状态及财务成本确认规范",
+  filed: "2026-12-08",
+  lecture: "2026-12-07 14:43（时长 56 分钟）",
+  source: "企业内训讲座 · 项目管理 / 财务核算（得到大脑课堂笔记整理）",
+  status: "现行有效",
+  scope: "事业部全体项目经理及相关业务人员",
+  summary: "围绕项目管理系统核心操作与财务规则：合同阶段与项目阶段匹配、项目分级、状态流转、财务属性判定（尤其 C5 与维修维护的区分）、收入与成本确认规则、项目基本信息页面关键字段、阶段维护与完工指标，并强调预算调整和成本票入账须提前与 PA 沟通。",
+  execution: "公司按本规范执行。讲座中注明\u201c后续发放\u201d的参考文档（合同阶段匹配对照表、审计预算功能注意事项说明），收到后补充至本备案。",
+  chapters: [
+  {
+    id: "ch1", title: "合同阶段与项目阶段的匹配",
+    blocks: [
+      {t:"list", items:[
+        "质保款合同阶段 100% 匹配项目的质保期阶段。",
+        "功能考核款或验收款匹配到加工验收（交付验收）阶段；若项目阶段中包含功能考核阶段，功能考核款也可匹配功能考核阶段。",
+        "设备交付款只能匹配设备采购阶段，不能配到交付验收。",
+        "项目创建时若不清楚匹配关系，参考《合同阶段与项目阶段匹配对照表》（讲座注明后续发放，收到后补充备案）。"
+      ]},
+      {t:"key", text:"合同阶段与项目阶段的匹配千万不要写错：质保款一定匹配质保期，验收款 / 功能考核款匹配加工验收阶段。"},
+      {t:"note", text:"系统已做智能化限制：不合理的匹配（如设备交付款配到交付验收）在系统中选不出来，只能选系统允许的对应阶段。"}
+    ]
+  },
+  {
+    id: "ch2", title: "项目分级（武汉宝信）",
+    blocks: [
+      {t:"p", text:"项目分为 A、B、C 三个级别。只需记 A 级和 C 级，B 级为 A、C 级以外项目的统称。"},
+      {t:"table", head:["级别","判定标准"], rows:[
+        ["A 级","软件开发类合同 200 万以上；其他类型项目 500 万以上；被列为集团 / 省级 / 国家级重大项目。"],
+        ["C 级","不分类别，100 万以下。"],
+        ["B 级","非 A 非 C 的项目。"]
+      ]},
+      {t:"key", text:"软件开发类 200 万以上算 A 级，非软件开发类 500 万以上算 A 级，100 万以下算 C 级，其余为 B 级。"},
+      {t:"p", text:"项目经理的资质及晋升，与承担相应级别项目的数量有关。"}
+    ]
+  },
+  {
+    id: "ch3", title: "项目状态流转（五个状态）",
+    blocks: [
+      {t:"table", head:["状态","定义","转换关键条件"], rows:[
+        ["未批准","新下发但尚未创建，或创建后尚未审批完的项目。","未创建 / 审批未完成。"],
+        ["已批准","经过审批、执行中的项目。","创建成功（审批通过）。"],
+        ["已完工","办理完成项目完工手续的项目；剩余上下游发票收款未完成。","办完完工手续；质保期满后项目收尾转为待关闭。"],
+        ["待关闭","已完成项目开票及收付款的项目。","完成上下游开票及收付款。"],
+        ["关闭","最终状态。","—"]
+      ]},
+      {t:"key", text:"记转换关键条件：未创建＝未批准；创建成功＝已批准；办完完工手续＝已完工；完成上下游开票及收付款＝待关闭。"}
+    ]
+  },
+  {
+    id: "ch4", title: "财务属性判定（重点与难点）",
+    blocks: [
+      {t:"p", text:"常见财务属性如下表。软件产品、自有产品等后面已不常见。"},
+      {t:"table", head:["费用类型","对应财务属性","说明"], rows:[
+        ["软硬件设备费","项目集成","涉及税率。"],
+        ["技术开发费 / 技术服务费","软件工程（A）","财务属性均为软件工程 A。"],
+        ["维护费 / 维修费","维修维护 C 或 C5","两种属性的确认方式不同，见下文。"],
+        ["施工费 / 建筑安装","集成部常见","—"]
+      ]},
+      {t:"field", name:"维修维护 C", text:"按销售合同开票计算并计提相应收入和成本：开票当月确认收入，开多少票确认多少收入；成本按收入进度确认，相对简单。"},
+      {t:"field", name:"C5", text:"按时间进度确认收入成本，与开票无关。判定须同时满足两个条件：① 合同额确定（闭口合同）；② 合同执行周期确定（如 1 月 1 日至 12 月 31 日），且合同内容按服务期结算。条款为一次性维修、按次结算或按实际工作量结算的，不符合 C5 判定条件。"},
+      {t:"note", text:"C5 和 N5 是 2026 年 9 月财务新增的项目属性。"},
+      {t:"formula", label:"C5 当月收入公式", text:"当月收入 =（已执行天数 ÷ 合同总天数）× 收入预算 − 前期已确认收入"},
+      {t:"p", text:"为什么要避免 C5：C5 按时间进度确认收入，对项目收入成本判定要求高且复杂；每月确认收入但未开票，会在 6 月和 12 月产生合同资产，需计入坏账计提，存在风险。集成部很多被判定为维修维护的合同并非闭口合同，每月财务处理复杂，年末还要核增核减，非常麻烦。"},
+      {t:"p", text:"规避 C5 的实操要求："},
+      {t:"olist", items:[
+        "合同条款中写入\u201c据实结算\u201d或\u201c以后期审计结果为准\u201d等话术，使其成为开口合同。",
+        "软件类（开发或运维）合同首页统一写成\u201c技术服务合同\u201d——商务中心判财务属性时看首页，大概率给 A（软件工程），不会算成 C。",
+        "合同模板尽量选用技术服务模板。",
+        "预算表上的财务属性直接写 A，完全不写\u201c维修维护\u201d四个字。",
+        "与销售明确沟通，将项目作为软件工程立项。"
+      ]},
+      {t:"key", text:"税率参考：维修维护类理论上 13 个点，技术服务 6 个点；但维修维护也有 6 个点的。税率不是唯一判据，合同实质内容才是关键。"},
+      {t:"field", name:"预核减机制", text:"年末（12 月之前）若预计项目收入达不到预算（如 100 万只能收回 90%），可由营销发起项目预核减。流程：营销发起 → 营销二级领导审批 → 工程部门 PA 审批 → 工程部门二级领导审批；12 月份将之前确认的收入减下来。"}
+    ]
+  },
+  {
+    id: "ch5", title: "收入预算与成本预算",
+    blocks: [
+      {t:"list", items:[
+        "成本预算包含：设备成本（外采设备成本＋加工材）、人工成本、外协成本（人力外包＋项目外包）。以预算表为准，需大致区分开。",
+        "收入预算＝销售合同的不含税金额。"
+      ]},
+      {t:"key", text:"调整收入预算需提前向本部门 PA 报备：收入预算核减会影响当月营收数字，调整前应先与 PA 商量。"}
+    ]
+  },
+  {
+    id: "ch6", title: "收入确认规则（按财务属性分类）",
+    blocks: [
+      {t:"table", head:["财务属性","收入确认规则"], rows:[
+        ["C 类 / N 类","按当月开票的不含税金额确认收入；项目完工不影响收入确认（如开票 50% 就按 50% 确认，不会在完工时点一次性确认全部收入）。"],
+        ["C5 / N5","按时间进度确认当月收入：当月收入 =（已执行天数 ÷ 合同总天数）× 收入预算 − 前期已确认收入。"],
+        ["A / B / E 类（含 P 类）","项目完工时依据收入预算金额一次性确认收入。"],
+        ["海外项目 · 符合退税政策","按当月开具形式发票金额确认收入，同时确认相同金额成本，保证当月利润为 0；项目完工时冲红前期确认的收入成本，按实际收入预算和成本金额重新确认。"],
+        ["海外项目 · 不符合退税政策","收入成本确认与 A、B、E 类相同，以完工确认收入。"]
+      ]}
+    ]
+  },
+  {
+    id: "ch7", title: "成本确认规则（按财务属性分类）",
+    blocks: [
+      {t:"field", name:"设备成本", text:"按项目类型分别确认，见下表。"},
+      {t:"table", head:["项目类型","设备成本确认规则"], rows:[
+        ["维修维护类（C）","按当月出库金额确认，完工不影响成本确认。"],
+        ["C5 项目","按时间进度暂估金额与出库金额两者孰高确认。"],
+        ["A / B / E 类（含海外）","项目完工时按项目设备占用金额确认设备成本；甲供材不包含在占用金额内。"],
+        ["研发项目","设备自转固次月起，按设备发票不含税金额的 96% 一次性计提折旧，折旧额计入当月成本（唯一特殊情形）。"]
+      ]},
+      {t:"formula", label:"维修维护 12 月末设备成本反估（年末未完工时）", text:"需补提成本 =（截至 12 月末开票金额 ÷ 收入预算）× 设备预算 − 截至 12 月末已出库成本"},
+      {t:"note", text:"补提金额小于 1 万元的，财务不做补提；若实际出库已等于或大于开票进度，年末不做此操作。"},
+      {t:"key", text:"调整设备预算一定要向 PA 报备，以确认是否影响当月成本。"},
+      {t:"field", name:"人工成本", text:"完工时人工工时须达到预算总工时的 50% 以上。"},
+      {t:"table", head:["项目类型","人工成本确认规则"], rows:[
+        ["C 类 / C5 / WR 内部归集 / 研发项目","当月打工时计入当月成本。"],
+        ["A / B / E 类（完工确认收入的项目）","当月打工时成本计入项目存货，待完工时一次性结算成本。"]
+      ]},
+      {t:"field", name:"外协成本", text:"按项目类型分别确认，见下表。"},
+      {t:"table", head:["项目类型","外协成本确认规则"], rows:[
+        ["C 类 / N 类","按开票进度确认（外协预算 × 开票进度）；若该金额小于外协发票进票成本，则按外协发票进票成本（两者取高）。"],
+        ["C5","按时间进度确认。"],
+        ["A / B 类","完工时按外协占用金额确认外协成本。"],
+        ["研发项目","按外协发票报至当月发票的不含税金额计入当期成本。"]
+      ]},
+      {t:"key", text:"C 类项目当月调整外协预算可能影响当月外协成本；维修维护项目当月报外协发票须向 PA 报备，以便计算是外协发票进票比例高还是预提比例高。"},
+      {t:"field", name:"谨慎性原则", text:"系统对收入和成本的确认遵循谨慎性原则——会提前计提相应成本，但不会提前计提相应收入。"}
+    ]
+  },
+  {
+    id: "ch8", title: "WR 项目成本与转正检查",
+    blocks: [
+      {t:"list", items:[
+        "WR 项目转正前发生的成本：报支相应发票的当月计成本；设备发生出库的当月计成本。",
+        "WR 时期发生的成本不会在 BS 系统\u201c项目成本\u201d（财务实际成本）列体现；统计项目成本时须关注这一块成本。",
+        "接单表填写正确；转正后的项目下发后、创建之前，先检查是否与原 WR 项目关联。"
+      ]}
+    ]
+  },
+  {
+    id: "ch9", title: "项目基本信息页面关键字段",
+    blocks: [
+      {t:"field", name:"占用金额", text:"不含税金额。初始为申购金额（计划提 10 万申购即为 10 万）；采购合同签订后变为采购合同的不含税金额。采购合同签订后须在系统中确认占用金额是否等于合同不含税金额。占用金额与后续项目成本计算关联很大。"},
+      {t:"field", name:"人员费率", text:"人力资源部按不同岗位核定，不等于实际工资收入，纯粹用于系统计算人工成本预算。"},
+      {t:"field", name:"实施类型与进度模板", text:"实施类型常见有软件开发等，须与财务属性匹配。财务属性在项目下发时固定、改不了；实施类型和进度模板可由二级业务部负责项目下发的人员修改指定。"},
+      {t:"field", name:"审计结算", text:"凡项目完工后需经审计结算的项目，创建时须勾选\u201c是否审计结算\u201d为\u201c是\u201d。"},
+      {t:"key", text:"勾选审计结算主要影响项目完工后能否核减外协合同。未勾选的项目完工后无法与分包签订结算协议，系统流程会卡住，必须申请将项目从已完工 / 待关闭回退到已批准状态才能签结算协议。审计结算项目完工操作与常规项目有区别，具体参照《审计预算功能注意事项说明》文档。"},
+      {t:"field", name:"履约义务、验收日期、质保期", text:"履约义务为销售合同约定我方需履约的内容；验收日期和质保期为销售合同约定，与项目阶段表相关，时间可适当往后延。"},
+      {t:"field", name:"组织项目", text:"一份销售合同由多个部门执行，或因税率不同分解成多个项目共同执行时，拆解为组织项目。建议：子项目跟随主项目填写一样的项目进度计划（时间安排、阶段保持一致）。要求：预算表分开填报；若合并填报，项目创建时各项目预算之和应等于预算表数值。分开填时只看自己项目预算表并保持一致；共用总预算表时，主项目须协调自身及子项目使成本之和等于预算表，子项目须询问主项目经理如何填。"},
+      {t:"field", name:"开票计划与收款计划", text:"开票计划关联合同阶段，明确每个合同阶段何时开票、开多少钱；同步关联项目阶段表（表中\u201c预计开票\u201d对应开票计划，\u201c预计收款\u201d对应收款计划）。开票计划中的阶段名称（如验收款）对应合同阶段中的验收款。"},
+      {t:"field", name:"进度阶段", text:"指各项目阶段的开始及结束时间。"}
+    ]
+  },
+  {
+    id: "ch10", title: "阶段维护与完工指标",
+    blocks: [
+      {t:"p", text:"项目当前所处阶段须与项目基础计划相匹配。例如项目当前阶段为\u201c需求分析\u201d，而该阶段结束时间为 12 月 2 日，则 12 月 7 日该项目不应还处于需求分析，应已进入下一阶段（如设备采购）。"},
+      {t:"list", items:[
+        "阶段维护以月为考核单位，不要求每天维护：只要在月底跨月时，将项目维护到结束时间在下月或以后的阶段即可。",
+        "阶段绑定合同款项的（如设备采购阶段绑定设备交付款），未上传阶段证明文件时，项目当前阶段最多只能选到该阶段。须完成对应工作、从甲方签回单据、上传系统并经营销员认可，才能维护到下一阶段。",
+        "举例：设备采购阶段 12 月 30 日结束，则 1 月 1 日前必须将项目维护到交工验收阶段——意味着须完成设备交付款工作、从甲方签回单据、上传系统并经营销员认可。",
+        "项目维护进入加工验收后，不再归\u201c项目阶段及时维护\u201d指标管，而归\u201c及时交工 / 及时完工\u201d指标管。"
+      ]},
+      {t:"field", name:"及时交工", text:"完工单上甲方签字日期不能晚于交工验收阶段的计划结束时间（可等于，不可晚于）。"},
+      {t:"field", name:"及时完工", text:"在交付验收阶段计划结束时间后一个月内，将项目推进到完工状态。"},
+      {t:"key", text:"完工单不能跨年：不能拿上一年度甲方签署的完工单到下一年度办完工。"},
+      {t:"p", text:"12 月是特殊月份。以案例项目为例：若要同时满足所有管理要求，只能在 2026 年 12 月办理完工；若想 2027 年 1 月办完工，可不损失\u201c及时完工\u201d指标，但完工单日期须写 2027 年 1 月，从而损失\u201c及时交工\u201d指标。"},
+      {t:"note", text:"验收日期不能晚于交付验收阶段的计划结束时间；项目阶段表中交付验收的计划时间可合理往后设置（如写到次年 1 月或 2 月），但须合理。"}
+    ]
+  },
+  {
+    id: "ch11", title: "PA 沟通与票据入账节奏",
+    blocks: [
+      {t:"key", text:"总原则：凡涉及项目收入、成本预算调整，自己不确定如何计算或对营收数据有何影响的，一定要提前跟本部门 PA 沟通。"},
+      {t:"list", items:[
+        "研发项目：设备票、外协票何时入账，须提前与彭明沟通，由 PA 规划挂账节奏（本月挂还是下月挂），不能自行入账。",
+        "维修维护类：开票或记成本票，须提前与陈明沟通，由 PA 规划挂账节奏。",
+        "开票即确认收入，因此维修维护类的开票同样须提前沟通。"
+      ]},
+      {t:"note", text:"实际工作中特殊的是 C 类（维修维护）和研发项目；正常的 A 类工程、项目集成、建筑安装项目一般不受上述入账节奏影响。"}
+    ]
+  },
+  {
+    id: "ch12", title: "附则：待补文档与复习要点",
+    blocks: [
+      {t:"p", text:"下列参考文档讲座中注明后续发放或另行参照，收到后补充备案："},
+      {t:"list", items:[
+        "《合同阶段与项目阶段匹配对照表》——项目创建时参考（待发放）。",
+        "《审计预算功能注意事项说明》——审计结算项目完工操作参照执行。"
+      ]},
+      {t:"p", text:"复习要点："},
+      {t:"olist", items:[
+        "C5 与维修维护 C 的判定条件及规避方法。",
+        "收入 / 成本按财务属性分类的确认规则。",
+        "项目五个状态的转换条件。",
+        "审计结算勾选的影响。",
+        "12 月完工的特殊管理要求。"
+      ]}
+    ]
+  }
+  ]
+}
+];
+/* SECTION: helpers */
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if(cls){ n.className = cls; }
+  if(text != null){ n.textContent = text; }
+  return n;
+}
+function blockTexts(b){
+  if(b.t === "list" || b.t === "olist"){ return b.items.slice(); }
+  if(b.t === "table"){
+    var arr = [b.head.join(" ")];
+    b.rows.forEach(function(r){ arr.push(r.join(" ")); });
+    return arr;
+  }
+  if(b.t === "field"){ return [b.name + " " + b.text]; }
+  if(b.t === "formula"){ return [b.label + " " + b.text]; }
+  return [b.text || ""];
+}
+/* SECTION: render-library */
+var viewLibrary = document.getElementById("viewLibrary");
+var viewDetail = document.getElementById("viewDetail");
+var cardsBox = document.getElementById("cardsBox");
+var resultsBox = document.getElementById("resultsBox");
+var statsBar = document.getElementById("statsBar");
+var searchInput = document.getElementById("searchInput");
+var searchHint = document.getElementById("searchHint");
+function renderStats(){
+  statsBar.textContent = "";
+  var totalCh = 0, latest = "";
+  SYSTEMS_DATA.forEach(function(s){
+    totalCh += s.chapters.length;
+    if(s.filed > latest){ latest = s.filed; }
+  });
+  var items = [
+    [String(SYSTEMS_DATA.length), "已备案制度"],
+    [String(totalCh), "制度章节总数"],
+    [latest, "最近备案日期"]
+  ];
+  items.forEach(function(it){
+    var d = el("div","stat");
+    d.appendChild(el("div","num",it[0]));
+    d.appendChild(el("div","lab",it[1]));
+    statsBar.appendChild(d);
+  });
+}
+function renderCards(){
+  cardsBox.textContent = "";
+  SYSTEMS_DATA.forEach(function(s){
+    var c = el("article","card");
+    c.tabIndex = 0;
+    c.setAttribute("role","button");
+    var row = el("div","row");
+    row.appendChild(el("span","badge id",s.id));
+    row.appendChild(el("span","badge on",s.status));
+    c.appendChild(row);
+    c.appendChild(el("h3",null,s.title));
+    c.appendChild(el("div","meta","备案日期 " + s.filed + " · 来源讲座 " + s.lecture));
+    c.appendChild(el("div","meta","共 " + s.chapters.length + " 章 · 适用：" + s.scope));
+    c.appendChild(el("div","go","查看制度全文 →"));
+    function open(){ openSystem(s.id, null); }
+    c.addEventListener("click", open);
+    c.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); } });
+    cardsBox.appendChild(c);
+  });
+}
+/* SECTION: render-detail */
+var docHead = document.getElementById("docHead");
+var tocBox = document.getElementById("tocBox");
+var articleBox = document.getElementById("articleBox");
+var currentSystem = null;
+var observer = null;
+function renderBlock(b){
+  if(b.t === "p"){ return el("p",null,b.text); }
+  if(b.t === "list" || b.t === "olist"){
+    var ul = el(b.t === "list" ? "ul" : "ol");
+    b.items.forEach(function(it){ ul.appendChild(el("li",null,it)); });
+    return ul;
+  }
+  if(b.t === "key"){
+    var k = el("div","callout key");
+    k.appendChild(el("span","tag","重点"));
+    k.appendChild(document.createTextNode(b.text));
+    return k;
+  }
+  if(b.t === "note"){ return el("div","callout note",b.text); }
+  if(b.t === "formula"){
+    var f = el("div","formula");
+    f.appendChild(el("span","f-label",b.label));
+    f.appendChild(el("div","f-text",b.text));
+    return f;
+  }
+  if(b.t === "field"){
+    var fd = el("div","field");
+    fd.appendChild(el("div","f-name",b.name));
+    fd.appendChild(el("p",null,b.text));
+    return fd;
+  }
+  if(b.t === "table"){
+    var wrap = el("div","table-wrap");
+    var tb = el("table");
+    var thead = el("thead"); var hr = el("tr");
+    b.head.forEach(function(h){ hr.appendChild(el("th",null,h)); });
+    thead.appendChild(hr); tb.appendChild(thead);
+    var tbody = el("tbody");
+    b.rows.forEach(function(r){
+      var tr = el("tr");
+      r.forEach(function(cell){ tr.appendChild(el("td",null,cell)); });
+      tbody.appendChild(tr);
+    });
+    tb.appendChild(tbody); wrap.appendChild(tb);
+    return wrap;
+  }
+  return el("p",null,b.text || "");
+}
+function renderDetail(s){
+  currentSystem = s;
+  docHead.textContent = "";
+  docHead.appendChild(el("h2",null,s.title));
+  var mg = el("div","meta-grid");
+  var metas = [
+    ["备案编号",s.id],["备案日期",s.filed],["状态",s.status],
+    ["来源讲座",s.lecture],["适用范围",s.scope],["来源",s.source]
+  ];
+  metas.forEach(function(m){
+    var d = el("div","m");
+    d.appendChild(el("span","k",m[0]));
+    d.appendChild(el("span","v",m[1]));
+    mg.appendChild(d);
+  });
+  docHead.appendChild(mg);
+  docHead.appendChild(el("p","doc-summary",s.summary));
+  var ex = el("p","exec");
+  ex.appendChild(el("b",null,"执行要求："));
+  ex.appendChild(document.createTextNode(s.execution));
+  docHead.appendChild(ex);
+  tocBox.textContent = "";
+  tocBox.appendChild(el("h3",null,"章节目录"));
+  articleBox.textContent = "";
+  s.chapters.forEach(function(ch, i){
+    var link = el("button","toc-link",ch.title);
+    link.type = "button";
+    link.dataset.target = ch.id;
+    link.addEventListener("click", function(){
+      var target = document.getElementById(ch.id);
+      if(target){ target.scrollIntoView({behavior:"smooth", block:"start"}); }
+    });
+    tocBox.appendChild(link);
+    var sec = el("section","chapter");
+    sec.id = ch.id;
+    var head = el("div","ch-head");
+    var num = (i + 1 < 10 ? "0" : "") + (i + 1);
+    head.appendChild(el("span","ch-num",num));
+    head.appendChild(el("h2",null,ch.title));
+    sec.appendChild(head);
+    ch.blocks.forEach(function(b){ sec.appendChild(renderBlock(b)); });
+    articleBox.appendChild(sec);
+  });
+  if(observer){ observer.disconnect(); }
+  observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var links = tocBox.querySelectorAll(".toc-link");
+        links.forEach(function(l){
+          if(l.dataset.target === en.target.id){ l.classList.add("active"); }
+          else{ l.classList.remove("active"); }
+        });
+      }
+    });
+  }, {rootMargin:"-20% 0px -70% 0px"});
+  articleBox.querySelectorAll(".chapter").forEach(function(sec){ observer.observe(sec); });
+}
+function openSystem(id, chapterId){
+  var s = null;
+  SYSTEMS_DATA.forEach(function(x){ if(x.id === id){ s = x; } });
+  if(!s){ return; }
+  renderDetail(s);
+  viewLibrary.hidden = true;
+  viewDetail.hidden = false;
+  searchInput.value = "";
+  searchHint.textContent = "";
+  if(chapterId){
+    var target = document.getElementById(chapterId);
+    if(target){ target.scrollIntoView({block:"start"}); }
+  }else{
+    window.scrollTo(0,0);
+  }
+}
+function showLibrary(){
+  viewDetail.hidden = true;
+  viewLibrary.hidden = false;
+  currentSystem = null;
+  window.scrollTo(0,0);
+}
+document.getElementById("backBtn").addEventListener("click", function(){
+  showLibrary();
+  renderCards();
+  resultsBox.hidden = true;
+  cardsBox.hidden = false;
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+/* SECTION: search */
+function makeSnippet(text, q){
+  var lower = text.toLowerCase(), ql = q.toLowerCase();
+  var i = lower.indexOf(ql);
+  var frag = document.createDocumentFragment();
+  if(i < 0){ frag.appendChild(document.createTextNode(text.slice(0,80))); return frag; }
+  var start = Math.max(0, i - 28);
+  if(start > 0){ frag.appendChild(document.createTextNode("…")); }
+  frag.appendChild(document.createTextNode(text.slice(start, i)));
+  frag.appendChild(el("mark",null,text.slice(i, i + q.length)));
+  var end = Math.min(text.length, i + q.length + 60);
+  frag.appendChild(document.createTextNode(text.slice(i + q.length, end)));
+  if(end < text.length){ frag.appendChild(document.createTextNode("…")); }
+  return frag;
+}
+function doSearch(q){
+  q = q.trim();
+  if(!q){
+    resultsBox.hidden = true;
+    cardsBox.hidden = false;
+    searchHint.textContent = "";
+    if(currentSystem){ showLibrary(); }
+    return;
+  }
+  if(currentSystem){ showLibrary(); }
+  cardsBox.hidden = true;
+  resultsBox.hidden = false;
+  resultsBox.textContent = "";
+  var ql = q.toLowerCase();
+  var count = 0;
+  SYSTEMS_DATA.forEach(function(s){
+    var titleHit = s.title.toLowerCase().indexOf(ql) >= 0;
+    s.chapters.forEach(function(ch){
+      ch.blocks.forEach(function(b){
+        blockTexts(b).forEach(function(txt){
+          if(txt.toLowerCase().indexOf(ql) < 0){ return; }
+          count++;
+          var r = el("div","result");
+          r.tabIndex = 0;
+          r.setAttribute("role","button");
+          r.appendChild(el("div","r-title",s.id + " · " + s.title + " › " + ch.title));
+          var sn = el("div","r-snip");
+          sn.appendChild(makeSnippet(txt, q));
+          r.appendChild(sn);
+          function go(){ openSystem(s.id, ch.id); }
+          r.addEventListener("click", go);
+          r.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); go(); } });
+          resultsBox.appendChild(r);
+        });
+      });
+    });
+    if(titleHit){ count++; }
+  });
+  var head = el("p","results-head");
+  head.textContent = count > 0
+    ? "搜索\u201c" + q + "\u201d：命中 " + count + " 处，点击结果定位到对应条款"
+    : "搜索\u201c" + q + "\u201d：未找到匹配内容，可换关键词（如 C5、质保款、审计结算）";
+  resultsBox.insertBefore(head, resultsBox.firstChild);
+  searchHint.textContent = count > 0 ? "命中 " + count + " 处" : "无匹配";
+}
+searchInput.addEventListener("input", function(){ doSearch(searchInput.value); });
+/* SECTION: init */
+renderStats();
+renderCards();
+searchHint.textContent = "共 " + SYSTEMS_DATA.length + " 项备案";
+</script>
+</body>
+</html>
